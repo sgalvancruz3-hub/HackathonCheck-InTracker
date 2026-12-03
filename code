@@ -1,0 +1,228 @@
+workshops = ("Game Design", "AI Chatbots", "Robotics")
+
+registrations = {
+    "maya": "Game Design",
+    "jordan": "AI Chatbots",
+    "alex": "Robotics",
+    "sam": "Game Design",
+    "taylor": "AI Chatbots"
+}
+
+
+checked_in = set()
+
+
+def workshopselection(workshops):
+    workshop_number = int(input("Enter workshop number: "))
+    while workshop_number != 3 and workshop_number != 1 and workshop_number != 2:
+        print("That is not a valid workshop!")
+        workshop_number = int(input("Enter workshop number: "))
+    
+    return int(workshop_number)
+
+def clearing(checked_in):
+    while True:
+        clearing = input("Would you like to clear the checked in?: ")
+        clearing = clearing.strip().lower()
+        if clearing == "yes":
+            checked_in.clear()
+            print("Cleared")
+            break
+        elif clearing == "no":
+            print("Request Canceled")
+            break
+        else:
+            print("Request Error")
+            clearing = input("Would you like to clear the checked in?: ")
+
+def removing(checked_in):
+        if len(checked_in) > 0:
+            removed_name = checked_in.pop()
+            print(f"{removed_name.title()}'s check in was removed.")
+        else:
+            print("There are no check-ins to remove.")
+
+def checkin_viewer(registrations, checked_in, workshops):
+    workshop_number = workshopselection(workshops)
+    workshop = workshops[workshop_number-1]
+
+    people_in_workshop = set()
+
+    for registrants in registrations:
+        if registrations[registrants] == workshop:
+            people_in_workshop.add(registrants)
+
+        
+    people_intersect = checked_in.intersection(people_in_workshop)
+
+    print(f"=============={workshop} workshop=========")
+    print(f"Checked in: {len(people_intersect)}")
+
+    if len(people_intersect) > 0:
+        for registrants in sorted(people_intersect):
+            print(f"- {registrants.title()}")
+
+    else:
+        print("None in this workshop are checked in.")
+
+def registration(registrations, workshops):
+        name = input("Enter student name: ").strip().lower()
+
+        while name == "":
+            print("You must enter a name!")
+            name = input("Enter student name: ").strip().lower()
+
+        if name in registrations:
+            print(f"{name}:{registrations[name]}")
+
+            workshop_number = workshopselection(workshops)
+            workshop = workshops[workshop_number-1]
+
+            registrations[name] = workshop
+
+            print(f"{name.title()} is registured for {workshop} now.")
+            
+        else:
+            print("Student not found.")
+            
+def registration_check(registrations):
+        choiceName = input("Enter student name: ").strip().lower()
+
+        while choiceName == "":
+            print("You must enter a name.")
+            choiceName = input("Enter student name: ").strip().lower()
+
+        if choiceName in registrations:
+            print(f"Workshop: {registrations[choiceName]}")
+        else:
+            print("Student not found. Please try again")
+            choiceName = input("Enter student name: ")
+            choiceName = choiceName.strip().lower()
+
+def attendence_report(registrations, checked_in):
+
+    print(f"Registured students: {len(registrations)}")
+    print(f"Checked in: {len(checked_in)}")
+
+    check = set(registrations.keys()) - checked_in
+    
+    print(f"Still waiting for: {len(check)}")
+    
+    if len(check) == 0:
+        print("Everyone is checked in!")
+    
+    else:
+        for name in sorted(check):
+            print(f"- {name.title()}")
+
+    return check
+
+
+while True:
+    print("========== HACKATHON CHECK-IN ==========")
+    
+    print("1. View Workshops")
+    print("2. Look Up a Registration")
+    print("3. Check In a Student")
+    print("4. View Attendance Report")
+    print("5. Remove One Check-In")
+    print("6. Clear All Check-Ins")
+    print("7. Register a New Student")
+    print("8. Change a Student's Workshop")
+    print("9. View Check-Ins for One Workshop")
+    print("10. Exit")
+    choice = int(input("Enter your choice: "))
+
+    while choice > 10 or choice < 1:
+        print("Not a valid choice")
+        choice = int(input("Enter your choice: "))
+    
+    
+    if choice == 1:
+        for i in range(len(workshops)):
+            print(f"{i +1}. {workshops[i]}")
+
+    elif choice == 2:
+        registration_check(registrations)
+
+    elif choice == 3:
+        addName = input("Who is checking in?: ").strip().lower()
+        while addName == "":
+            print("You must enter a name!") 
+            addName = input("Who is checking in?: ").strip().lower()
+        print(addName)
+        if addName in registrations:
+            if addName not in checked_in:
+                checked_in.add(addName)
+                print("This name is now registured!")
+            else:
+                print("This student is already checked in.")
+        else:
+            print("Student not found.")
+
+    elif choice == 4:
+        attendence_report(registrations, checked_in)
+    elif choice == 5:
+        removing()
+
+    elif choice == 6:
+        clearing()
+
+    elif choice == 7:
+        name = input("Enter student name: ")
+        name = name.strip().lower()
+        while name == "":
+            print("You must enter a name!")
+            name = input("Enter student name: ")
+            name = name.strip().lower()
+        if name in registrations:
+            print("They are already registured")
+        else:
+            workshop_number = workshopselection(workshops)
+            workshop = workshops[workshop_number-1]
+            registrations[name] = workshop
+            
+            print(f"{name.title()} is registured for {workshop}")
+            
+            
+
+    elif choice == 8:
+        registration(registrations, workshop_number)
+
+    elif choice == 9:
+        checkin_viewer(registrations, workshop_number)
+
+            
+    elif choice == 10:
+        print("Thank you for using the Hackathon Check-in system!")
+        break
+
+                
+
+
+# 1. Why is a tuple a good choice for the workshop names? When would a list be a better choice?
+# A tulpe is a better choice for the workshops names 
+# as they don't change and can be easily acessed and a 
+# list would be better if you want to add more workshops
+
+# 2. What changes in the dictionary when you register a new student? What changes when you move an existing student to a different workshop?
+# It gets a new key and value for the key and the 
+# value is changed but the key stays the same when you 
+# move and existing student to a different workshop
+
+# 3. Which menu option uses set difference, and which uses set intersection? Explain what each operation finds.
+# Option 4 uses set difference to find registered students 
+# who haven't checked in. 
+# Option 9 uses set intersection to find students who are
+# both registered for a workshop and checked in.
+
+# 4. What does .pop() return? Why do you check whether the set is empty before calling it?
+# It removes and then returns an item from a set. 
+# If the set is empty and you try to remove something 
+# from it then the code breaks
+
+# 5. After using .clear(), what happens to the check-ins and the registrations?
+# It removes all the names in the check-ins and registrations.
+
+
+
